@@ -1,15 +1,13 @@
-package generics;
+package com.curso.v0;
 
 import java.util.ArrayList;
 import java.util.List;
 
 class Figura{
-
 	@Override
 	public String toString() {
 		return this.getClass().getSimpleName();
 	}
-	
 }
 
 class Circulo extends Figura{
@@ -63,6 +61,7 @@ public class Principal {
 	//UNBOUNDED WILDCARD
 	private static void show(List<?> list) {
 		System.out.println("***LISTA ?***");
+		//list.add(new Object()); //TRATA AL COLLECTION SOLO DE LECTURA
 		for(Object o:list)
 			System.out.println(o);
 	}
