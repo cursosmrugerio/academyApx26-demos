@@ -6,8 +6,35 @@ Códigos que vemos en clase. Cada carpeta es un proyecto de Eclipse (Java 21).
 |---|---|
 | `Inicio` | Primeros ejemplos: paso de parámetros (inmutables vs mutables), herencia y `@Override`, primitivos y wrappers |
 | `academyInicio` | Ejemplos por semana y día (`com.curso.dia3`…`dia5`, `com.semana2.dia1`…`dia3`): `String`/`StringBuilder`, interfaces funcionales y streams, ordenamiento, excepciones, arreglos |
-| `generics` | Genéricos y comodines (`?`, `extends`, `super`) |
+| `generics` | Clases y métodos genéricos, tipos acotados y comodines (`?`, `? extends`, `? super`); detalle abajo |
 | `tryWithResource` | `try`-with-resources y `AutoCloseable` |
+
+## `generics`: recorrido v0 → v10
+
+Están en `generics/src/com/curso/`. Cada versión cambia una sola cosa respecto a la anterior, así que se recomienda leerlos en orden.
+
+**Contenedores: de la clase concreta a la clase genérica**
+
+| Paquete | Qué muestra |
+|---|---|
+| `v1` | El problema: una clase contenedora por cada tipo (`ContenedorBici`, `ContenedorMoto`…) |
+| `v2` | Un solo `Contenedor` que guarda `Object`: sirve para todo, pero se pierde el tipo |
+| `v3` | `Contenedor<T>`: clase genérica y operador diamante `<>` (acepta cualquier tipo, hasta `Double`) |
+| `v4` | `Contenedor<T extends Transporte>`: tipo acotado; `Contenedor<Double>` ya no compila |
+| `v5` | Dos parámetros de tipo: `Contenedor<T extends Transporte, U>` y un método que usa `U` |
+| `v6` | Métodos genéricos `<Z> void getPrice(Z z)`, incluido uno `static`, y la llamada explícita `cont2.<Double>getPrice(...)` |
+| `v7` | Un método `<U>` que **oculta** el `U` de la clase: dentro del método, `U` es otro tipo |
+
+**Listas y comodines (jerarquía `Figura` → `Circulo`, `Cuadrado`, `Triangulo`)**
+
+| Paquete | Qué muestra |
+|---|---|
+| `v0` | `List<Figura>` no es un `List<Object>`, aunque `Figura` sí sea un `Object`; primer uso de `List<?>` |
+| `v8` | Comodín sin límite `List<?>`: acepta cualquier lista, pero solo para leer |
+| `v9` | Comodín con límite superior `List<? extends Figura>`: acepta `List<Figura>` y `List<Circulo>`, no `List<Object>`; solo lectura |
+| `v10` | Comodín con límite inferior `List<? super Figura>`: acepta `List<Figura>` y `List<Object>`, no `List<Circulo>`; **sí permite agregar** una `Figura` o subclase |
+
+Las líneas comentadas (`//`) son casos que **no compilan**: quita el comentario para ver el error en Eclipse.
 
 ## Cómo abrirlos en Eclipse
 
