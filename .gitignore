@@ -1,0 +1,7 @@
+# Eclipse workspace (configuración local)
+.metadata/
+# Clases compiladas
+bin/
+*.class
+# Sistema
+.DS_Store
