@@ -8,6 +8,12 @@ Códigos que vemos en clase. Cada carpeta es un proyecto de Eclipse (Java 21).
 | `academyInicio` | Ejemplos por semana y día (`com.curso.dia3`…`dia5`, `com.semana2.dia1`…`dia3`): `String`/`StringBuilder`, interfaces funcionales y streams, ordenamiento, excepciones, arreglos |
 | `generics` | Clases y métodos genéricos, tipos acotados y comodines (`?`, `? extends`, `? super`); detalle abajo |
 | `tryWithResource` | `try`-with-resources y `AutoCloseable` |
+| `bigDecimal` | `BigDecimal` para cálculos exactos con decimales |
+| `collections` | `equals`/`hashCode` y su efecto en `HashMap` |
+| `dates` | API `java.time`: `LocalDate`, `LocalTime`, `LocalDateTime`, `ZonedDateTime`, `Period`; las fechas son inmutables |
+| `optional` | `Optional` desde `findAny()`: `get`, `orElse`, `orElseGet`, `orElseThrow`, `filter`/`map` y `.stream()`; comparado con `Stream` y `peek` |
+| `primitivos` | `char` con un valor numérico |
+| `varargs` | Sobrecarga con `int...` (qué método elige el compilador) y el vararg solo puede ir al final |
 
 ## `generics`: recorrido v0 → v10
 
